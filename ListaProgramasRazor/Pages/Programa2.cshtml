@@ -1,0 +1,41 @@
+﻿@page
+@model ListaProgramasRazor.Pages.Programa2Model
+@{
+    ViewData["Title"] = "Programa 2: Cifrado César";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="text-primary text-center">Cifrador y Descifrador de Julio César</h2>
+        <hr />
+
+        <form method="post" class="row g-3">
+            <div class="col-12">
+                <label class="form-label">Mensaje:</label>
+                <textarea asp-for="Mensaje" class="form-control" rows="3" placeholder="Ej. ALEA IACTA EST" required></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Desplazamiento (n posiciones):</label>
+                <input type="number" min="1" asp-for="N" class="form-control" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Acción a realizar:</label>
+                <select asp-for="Accion" class="form-select">
+                    <option value="Cifrar">Cifrar Mensaje</option>
+                    <option value="Descifrar">Descifrar Mensaje</option>
+                </select>
+            </div>
+            <div class="col-12 text-center mt-3">
+                <button type="submit" class="btn btn-primary px-4">Procesar Mensaje</button>
+            </div>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.Resultado))
+        {
+            <div class="alert alert-info mt-4 text-center">
+                <h4>Texto Procesado (@Model.Accion):</h4>
+                <p class="fs-3 fw-bold tracking-wide text-monospace text-dark">@Model.Resultado</p>
+            </div>
+        }
+    </div>
+</div>

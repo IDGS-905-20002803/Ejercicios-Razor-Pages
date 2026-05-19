@@ -1,0 +1,61 @@
+﻿@page
+@model ListaProgramasRazor.Pages.Programa4Model
+@{
+    ViewData["Title"] = "Programa 4: Análisis de Arreglos";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm p-4">
+        <h2 class="text-primary text-center">Estadística de Arreglos Aleatorios</h2>
+        <hr />
+
+        <form method="post" class="text-center">
+            <button type="submit" class="btn btn-danger px-5 btn-lg">Generar y Analizar Arreglo</button>
+        </form>
+
+        @if (Model.Procesado)
+        {
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <h5 class="text-secondary">Arreglo Original Generado:</h5>
+                    <div class="p-3 bg-light rounded text-center border font-monospace">
+                        @string.Join(" | ", Model.ArregloOriginal)
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <h5 class="text-secondary">Arreglo Ordenado (Ascendente):</h5>
+                    <div class="p-3 bg-light rounded text-center border font-monospace text-success">
+                        @string.Join(" , ", Model.ArregloOrdenado)
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-3">
+                    <div class="card text-white bg-primary mb-3 text-center shadow-sm">
+                        <div class="card-header">Suma Total</div>
+                        <div class="card-body"><h3 class="card-title">@Model.Suma</h3></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-success mb-3 text-center shadow-sm">
+                        <div class="card-header">Media (Promedio)</div>
+                        <div class="card-body"><h3 class="card-title">@Model.Promedio</h3></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-info mb-3 text-center shadow-sm">
+                        <div class="card-header">Mediana</div>
+                        <div class="card-body"><h3 class="card-title">@Model.Mediana</h3></div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-warning mb-3 text-center shadow-sm">
+                        <div class="card-header">Moda(s)</div>
+                        <div class="card-body"><h4 class="card-title text-dark">@Model.Moda</h4></div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
